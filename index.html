@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surprise 💖</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a2a6c;
+      --card: rgba(255,255,255,.10);
+      --card2: rgba(255,255,255,.16);
+      --text:#f7f7ff;
+      --muted: rgba(247,247,255,.75);
+      --pink:#ff4fd8;
+      --rose:#ff6b6b;
+      --mint:#3cf7d7;
+      --gold:#ffd166;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:
+        radial-gradient(800px 500px at 20% 20%, rgba(255,79,216,.25), transparent 55%),
+        radial-gradient(700px 450px at 80% 30%, rgba(60,247,215,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      width:min(760px, 100%);
+      position:relative;
+    }
+
+    /* Floating sparkle background */
+    .sparkles{
+      position:absolute; inset:-40px;
+      pointer-events:none;
+      opacity:.95;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.25));
+    }
+
+    .card{
+      position:relative;
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 22px;
+      padding: 26px 18px;
+      box-shadow:
+        0 25px 70px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      padding: 0 6px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--muted);
+      font-weight:600;
+      letter-spacing:.2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--pink));
+      box-shadow: 0 0 18px rgba(255,79,216,.7);
+    }
+
+    h1{
+      margin: 14px 0 6px;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+
+    .name{
+      background: linear-gradient(90deg, var(--pink), var(--mint), var(--gold));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow: 0 12px 40px rgba(255,79,216,.18);
+    }
+
+    .subtitle{
+      margin: 6px 0 18px;
+      color: var(--muted);
+      font-size: clamp(14px, 2.2vw, 18px);
+      line-height:1.6;
+    }
+
+    .message{
+      margin-top: 16px;
+      display:grid;
+      gap:12px;
+      padding: 14px 10px;
+    }
+
+    .bubble{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      padding: 14px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .bubble strong{
+      color: #fff;
+      font-weight:800;
+    }
+
+    .heart-line{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btnrow{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+      padding: 0 6px;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .primary{
+      background: linear-gradient(90deg, var(--pink), var(--rose));
+      color: #140015;
+      box-shadow: 0 16px 40px rgba(255,79,216,.28);
+    }
+    .secondary{
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+
+    .footer{
+      margin-top: 16px;
+      color: rgba(247,247,255,.65);
+      font-size: 12.5px;
+      padding: 0 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index:50;
+    }
+    .modal{
+      width:min(540px, 100%);
+      background: rgba(20,20,30,.92);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      position:relative;
+      overflow:hidden;
+    }
+    .modal h2{
+      margin: 6px 0 6px;
+      font-size: 22px;
+    }
+    .modal p{
+      margin: 8px 0 14px;
+      color: rgba(247,247,255,.78);
+      line-height:1.6;
+      font-size: 15px;
+    }
+    .modal .close{
+      position:absolute;
+      top:10px; right:10px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      width: 40px; height:40px;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+    .modal .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .modal .actions button{
+      flex:1;
+      min-width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sparkles" aria-hidden="true">
+      <!-- Simple inline “sparkles” -->
+      <svg width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff4fd8" stop-opacity=".9"/>
+            <stop offset=".6" stop-color="#3cf7d7" stop-opacity=".65"/>
+            <stop offset="1" stop-color="#ffd166" stop-opacity=".8"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#g1)" opacity=".9">
+          <circle cx="120" cy="110" r="4"/>
+          <circle cx="170" cy="70" r="2.5"/>
+          <circle cx="250" cy="140" r="3"/>
+          <circle cx="620" cy="90" r="4"/>
+          <circle cx="690" cy="150" r="2.5"/>
+          <circle cx="520" cy="190" r="3.5"/>
+          <circle cx="120" cy="320" r="3.2"/>
+          <circle cx="220" cy="380" r="2.7"/>
+          <circle cx="640" cy="320" r="3.4"/>
+          <circle cx="720" cy="360" r="2.4"/>
+        </g>
+
+        <!-- Rays -->
+        <g stroke="url(#g1)" stroke-width="2" opacity=".35">
+          <path d="M90 250 L150 210"/>
+          <path d="M710 210 L650 250"/>
+          <path d="M410 60 L450 120"/>
+          <path d="M360 430 L420 390"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card" role="region" aria-label="Surprise message">
+      <div class="top">
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Open for a sweet surprise ✨</span>
+        </div>
+      </div>
+
+      <h1>
+        You’re <span class="name">beautiful</span> 💖
+        <br/>
+        and the <span class="name">prettiest girl</span> 🌷
+      </h1>
+
+      <p class="subtitle">
+        I just wanted to remind you: you’re amazing, you’re loved, and you deserve the best.
+        Every smile from you makes the world softer. 💕
+      </p>
+
+      <div class="message">
+        <div class="bubble">
+          <strong>Sweet things:</strong>
+          <div class="heart-line">
+            <span>• You make everything feel brighter</span>
+            <span>• Your heart is beautiful</span>
+            <span>• You’re doing great—always</span>
+          </div>
+        </div>
+
+        <div class="bubble">
+          <strong>One more:</strong>
+          <div class="heart-line">
+            <span>• You’re not just pretty—you’re special</span>
+            <span>• You deserve love that feels safe & warm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="primary" id="openBtn">Show me more 💌</button>
+        <button class="secondary" id="changeBtn">Another sweet line ✨</button>
+      </div>
+
+      <div class="footer">
+        Made with love for you. (You can edit the messages anytime.)
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="close" id="closeBtn" aria-label="Close">×</button>
+      <h2 id="modalTitle">You’re gorgeous 💗</h2>
+      <p id="modalText">
+        You have a vibe that’s both strong and gentle. I hope today treats you kindly—because you deserve it.
+      </p>
+      <div class="actions">
+        <button class="primary" id="okBtn">Aww I love this</button>
+        <button class="secondary" id="moreBtn">More sweet words</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lines = [
+      "Your smile is powerful—like sunshine after rain ☀️",
+      "You’re the kind of pretty that comes from kindness too 💕",
+      "You deserve someone who hypes you up every day ✨",
+      "Just existing makes the world better. That’s a fact 🌷",
+      "I’m rooting for you—always 🤍",
+      "You’re lovely, and you always have been."
+    ];
+
+    const modalLines = [
+      "You are beautiful in every way—inside and out. I hope you feel it today.",
+      "You’re the prettiest girl, and the sweetest soul to match. Don’t forget that.",
+      "Even if you’re having a rough day, your future is bright—and so are you."
+    ];
+
+    let lineIndex = 0;
+    let modalIndex = 0;
+
+    const openBtn = document.getElementById("openBtn");
+    const changeBtn = document.getElementById("changeBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeBtn = document.getElementById("closeBtn");
+    const okBtn = document.getElementById("okBtn");
+    const moreBtn = document.getElementById("moreBtn");
+
+    const modalText = document.getElementById("modalText");
+
+    function showModal() {
+      modalBackdrop.style.display = "flex";
+      modalIndex = (modalIndex + 1) % modalLines.length;
+      modalText.textContent = modalLines[modalIndex];
+    }
+
+    function nextLine() {
+      lineIndex = (lineIndex + 1) % lines.length;
+      // Update one of the bubble lines by replacing the modal text as a "preview"
+      // (simple + cute)
+      modalIndex = (lineIndex + 1) % modalLines.length;
+      // Small effect: change subtitle by appending a cute sentence
+      const subtitle = document.querySelector(".subtitle");
+      subtitle.textContent = subtitle.textContent.split("—")[0].trim() + "— " + lines[lineIndex];
+    }
+
+    openBtn.addEventListener("click", showModal);
+    changeBtn.addEventListener("click", nextLine);
+
+    closeBtn.addEventListener("click", () => modalBackdrop.style.display = "none");
+    okBtn.addEventListener("click", () => modalBackdrop.style.display = "none");
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.style.display = "none";
+    });
+
+    moreBtn.addEventListener("click", () => {
+      modalIndex = (modalIndex + 1) % modalLines.length;
+      modalText.textContent = modalLines[modalIndex];
+    });
+
+    // Optional: auto-open after a short moment (set to false if you want manual)
+    // setTimeout(showModal, 600);
+  </script>
+</body>
+</html>
